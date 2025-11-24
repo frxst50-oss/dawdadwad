@@ -1,0 +1,36 @@
+-- main.lua – Paste into GitHub, obfuscate before selling
+local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/xHeptc/Kavo-UI-Library/main/source.lua"))()
+local Window = Library.CreateLib("DICE DA HOOD | v1.0", "DarkTheme")
+
+-- SILENT AIM (Kazua undetected)
+local SilentTab = Window:NewTab("Combat")
+local SilentSec = SilentTab:NewSection("Silent Aim")
+getgenv().SilentAimSettings = { Enabled = false }
+loadstring(game:HttpGet("https://raw.githubusercontent.com/kazuapad/kazuscripts/main/kazusilent"))()
+
+-- AIMBOT (Camlock)
+local AimbotSec = SilentTab:NewSection("Aimbot")
+getgenv().Enabled = true; getgenv().TeamCheck = false; getgenv().AimPart = "Head"
+loadstring(game:HttpGet("https://raw.githubusercontent.com/tenaakii/Camlock/refs/heads/main/main"))()
+
+-- ESP (Azure)
+local ESPTab = Window:NewTab("Visuals")
+local ESP = ESPTab:NewSection("ESP")
+loadstring(game:HttpGet("https://raw.githubusercontent.com/Actyrn/Scripts/main/AzureModded"))()
+
+-- AUTOFARM / GODMODE (V.G Hub style)
+local FarmTab = Window:NewTab("Farm")
+FarmTab:NewSection("AutoFarm Cash")
+-- Add your autofarm loop here (standard Da Hood cash grabber)
+spawn(function()
+    while FarmTab.Toggles.AutoFarm do wait()
+        -- Fire cash drop remotes, etc. (customize from cheater.fun)
+    end
+end)
+
+-- GUI Toggle: INSERT
+local vu = game:GetService("VirtualUser")
+game:GetService("Players").LocalPlayer.Idled:connect(function()
+    vu:Button2Down(Vector2.new(0,0),workspace.CurrentCamera.CFrame)
+    vu:Button2Up(Vector2.new(0,0),workspace.CurrentCamera.CFrame)
+end)
